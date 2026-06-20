@@ -2,7 +2,7 @@ from datetime import datetime
 from pydantic import BaseModel
 
 class TaskResponse(BaseModel):
-    id: int
+    task_id: str
     title: str
     content: str
     deadline: datetime
