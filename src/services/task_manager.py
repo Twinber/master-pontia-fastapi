@@ -41,3 +41,6 @@ class TaskManager:
 
     def get_all(self):
         return self._storage.get_all()
+
+    def delete(self, task_id):
+        return self._storage.delete(task_id)

@@ -31,4 +31,9 @@ def create_task_router(controller: TaskController) -> APIRouter:
         """Get expired tasks"""
         return controller.get_expired()
 
+    @router.delete("/{task_id}", response_model=TaskResponse)
+    def delete_task_by_id(task_id: str):
+        """Delete a task by ID"""
+        return controller.delete_by_id(task_id)
+
     return router

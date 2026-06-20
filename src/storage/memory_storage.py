@@ -20,3 +20,6 @@ class MemoryStorage(BaseStorage):
     def get_all(self) -> list[Task]:
         return list(self._storage.values())
 
+    def delete(self, task_id):
+        return self._storage.pop(task_id)
+

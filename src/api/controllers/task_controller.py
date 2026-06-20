@@ -32,3 +32,6 @@ class TaskController:
 
     def get_all(self):
         return self._task_manager.get_all()
+
+    def delete_by_id(self, task_id):
+        return self._task_manager.delete(task_id)
