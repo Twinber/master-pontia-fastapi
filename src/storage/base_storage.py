@@ -20,3 +20,7 @@ class BaseStorage(ABC):
     @abstractmethod
     def delete(self, task_id):
         pass
+
+    @abstractmethod
+    def clean(self):
+        pass

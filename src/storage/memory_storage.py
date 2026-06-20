@@ -7,6 +7,8 @@ from storage.base_storage import BaseStorage
 class MemoryStorage(BaseStorage):
     """ In Memory storage implementation"""
 
+
+
     def __init__(self):
         self._storage: dict[str, Task] = {}
 
@@ -21,5 +23,8 @@ class MemoryStorage(BaseStorage):
         return list(self._storage.values())
 
     def delete(self, task_id):
-        return self._storage.pop(task_id)
+        return self._storage.pop(task_id, None)
+
+    def clean(self):
+        return self._storage.clear()
 

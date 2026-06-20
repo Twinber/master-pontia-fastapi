@@ -14,9 +14,6 @@ class TaskManager:
 
     def create_task(self, task_data: TaskCreate) -> Task:
         """Crate a new task"""
-        if task_data.deadline < datetime.now():
-            raise ValueError("Task deadline cannot be in the future")
-
         new_task = Task(
             title=task_data.title,
             content=task_data.content,
@@ -44,3 +41,6 @@ class TaskManager:
 
     def delete(self, task_id):
         return self._storage.delete(task_id)
+
+    def clean_tasks(self):
+        return self._storage.clean()
