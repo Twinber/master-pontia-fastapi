@@ -1,9 +1,9 @@
 from datetime import datetime
 from typing import Optional
 
-from src.domain.task import Task
-from src.schemas.task_create import TaskCreate
-from src.storage.base_storage import BaseStorage
+from domain.task import Task
+from schemas.task_create import TaskCreate
+from storage.base_storage import BaseStorage
 
 
 class TaskManager:

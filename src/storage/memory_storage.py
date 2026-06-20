@@ -1,7 +1,7 @@
 from typing import Optional
 
-from src.domain.task import Task
-from src.storage.base_storage import BaseStorage
+from domain.task import Task
+from storage.base_storage import BaseStorage
 
 
 class MemoryStorage(BaseStorage):

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 from typing import Optional
-from src.domain.task import Task
+from domain.task import Task
 
 class BaseStorage(ABC):
     """Abstract interface for storage"""
