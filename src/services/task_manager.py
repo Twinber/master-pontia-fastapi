@@ -38,3 +38,6 @@ class TaskManager:
     def get_expired_tasks(self) -> list[Task]:
         all_tasks = self._storage.get_all()
         return [task for task in all_tasks if task.is_expired()]
+
+    def get_all(self):
+        return self._storage.get_all()
