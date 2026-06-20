@@ -1,0 +1,22 @@
+from typing import Optional
+
+from src.domain.task import Task
+from src.storage.base_storage import BaseStorage
+
+
+class MemoryStorage(BaseStorage):
+    """ In Memory storage implementation"""
+
+    def __init__(self):
+        self._storage: dict[str, Task] = {}
+
+    def save(self, task: Task) -> Task:
+        self._storage[task.task_id] = task
+        return task
+
+    def get_by_id(self, task_id: str) -> Optional[Task]:
+        return self._storage.get(task_id)
+
+    def get_all(self) -> list[Task]:
+        return list(self._storage.values())
+

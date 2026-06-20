@@ -1,0 +1,18 @@
+from abc import ABC, abstractmethod
+from typing import Optional
+from src.domain.task import Task
+
+class BaseStorage(ABC):
+    """Abstract interface for storage"""
+
+    @abstractmethod
+    def save(self, task: Task) -> Task:
+        pass
+
+    @abstractmethod
+    def get_by_id(self, task_id: str) -> Optional[Task]:
+        pass
+
+    @abstractmethod
+    def get_all(self) -> list[Task]:
+        pass
