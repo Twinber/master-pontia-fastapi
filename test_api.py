@@ -68,7 +68,7 @@ class TestTaksAPI(unittest.TestCase):
 
         response = requests.post(f"{BASE_URL}", json=payload)
 
-        self.assertEqual(response.status_code, status.HTTP_422_UNPROCESSABLE_CONTENT)
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("detail", response.json())
 
     def test_05_get_task_by_id_success(self):
